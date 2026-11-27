@@ -78,7 +78,7 @@ CLASS InvoiceData FROM AbstractCard
    ::addHint( "vendor",        "C", "the supplier or vendor name" )
    ::addHint( "invoiceNumber", "C", "the invoice identifier" )
    ::addHint( "poNumber",      "C", "the purchase order number, empty string if absent" )
-   ::addHint( "date",          "D", "the invoice date as YYYYMMDD string, e.g. 20260115 — no separators" )
+   ::addHint( "date",          "D", "the invoice date as YYYYMMDD string, e.g. 20260115 - no separators" )
    ::addHint( "amount",        "N", "the total invoice amount as a raw JSON number, e.g. 1250.00" )
    ::addHint( "currency",      "C", "the ISO 4217 currency code, e.g. EUR, GBP" )
    ::addHint( "bankAccount",   "C", "the IBAN or account number for payment, empty string if absent" )
@@ -271,7 +271,7 @@ RETURN Self
 ///
 CLASS VendorApprovalRequest FROM AbstractCard
    EXPORTED:
-   VAR proposedVendor   // VendorRecord — the LLM's candidate
+   VAR proposedVendor   // VendorRecord - the LLM's candidate
    VAR reason           // LLM reasoning for the match
    VAR invoiceVendor    // original vendor name as it appeared on the invoice
    METHOD init()

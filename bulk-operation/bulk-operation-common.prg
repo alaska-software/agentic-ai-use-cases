@@ -342,7 +342,7 @@ CLASS BulkSchemaContributor FROM PromptContributor
 
    EXPORTED:
    METHOD init()
-   METHOD contribution()
+   METHOD getContribution()
 
 ENDCLASS
 
@@ -353,7 +353,7 @@ METHOD BulkSchemaContributor:init()
 RETURN Self
 
 
-METHOD BulkSchemaContributor:contribution()
+METHOD BulkSchemaContributor:getContribution()
    LOCAL cSchema
 
    cSchema  := "=== Northwind PostgreSQL Schema ===" + CRLF

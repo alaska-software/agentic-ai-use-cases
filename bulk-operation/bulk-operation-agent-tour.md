@@ -959,7 +959,7 @@ For array fields with embedded structure, carry the per-element schema in the hi
                          "id (string), value (number as raw numeric literal)" )
 ```
 
-**`NorthwindBulkQueryTool`** is the only `AbstractToolClass` in this example. It
+**`NorthwindBulkQueryTool`** is the only `AbstractTool` in this example. It
 exposes one tool — `ExecuteQuery` — shared by `analyze`, `critic_price`, and
 `critic_stock` through the single `::oQueryTool` instance on the agent. All three states
 call `:withTool( ::oQueryTool )`. The tool object is re-used safely because the states
@@ -967,11 +967,11 @@ run sequentially and `NorthwindBulkQueryTool` holds no per-call state.
 
 **`BulkSchemaContributor`** is a `PromptContributor` subclass — not a tool, not a
 persona. It injects a static schema description into the system prompt. Any time the
-column structure changes, you edit `Contribution()` here and every state that uses
+column structure changes, you edit `getContribution()` here and every state that uses
 `BulkSchemaContributor():New()` picks up the change automatically.
 
 **`ApprovalTool` and `FileWriterTool`** are plain Xbase++ classes, not
-`AbstractToolClass` subclasses. They are called directly inside action methods
+`AbstractTool` subclasses. They are called directly inside action methods
 (`Review`, `WriteSql`) and are never exposed to the LLM. The word "tool" in their
 names means "a utility helper used by an action method", not "a function the LLM can
 invoke through the tool-calling loop".
@@ -1040,7 +1040,7 @@ cConnect := "DBE=pgdbe;SERVER=myserver;DB=mydb;UID=myuser;PWD=mypwd"
 oSession  := DacSession():New( cConnect )
 ```
 
-Update `BulkSchemaContributor:contribution()` to describe your actual tables and
+Update `BulkSchemaContributor:getContribution()` to describe your actual tables and
 columns. The security gate in `NorthwindBulkQueryTool:executeQuery()` — the
 `SELECT / WITH` check — works for any PostgreSQL schema.
 
@@ -1177,7 +1177,7 @@ as the very first line of the instruction.
 
 1. **API rate limit (HTTP 429):** Wait briefly and re-run.
 2. **Token limit exceeded:** The schema contributor + instruction + prior messages
-   exceeded `max_tokens`. Reduce `BulkSchemaContributor:contribution()` to the tables
+   exceeded `max_tokens`. Reduce `BulkSchemaContributor:getContribution()` to the tables
    and columns your tasks actually need.
 3. **JSON parsing failure:** The model returned a response that could not be bound to
    `ProposedChangeSet` — the JSON was malformed or lacked required fields. The
