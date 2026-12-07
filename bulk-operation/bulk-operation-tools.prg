@@ -28,7 +28,7 @@
 // ---------------------------------------------------------------------------
 // NorthwindBulkQueryTool
 //
-// AbstractToolClass that exposes a single ExecuteQuery tool to the LLM.
+// AbstractTool that exposes a single ExecuteQuery tool to the LLM.
 // The LLM calls this during the Analyze state to gather the data it needs
 // before computing the proposed changes.
 //
@@ -39,7 +39,7 @@
 //     so it can correct and retry the query.
 // ---------------------------------------------------------------------------
 
-CLASS NorthwindBulkQueryTool FROM AbstractToolClass
+CLASS NorthwindBulkQueryTool FROM AbstractTool
 
    EXPORTED:
    VAR oSession
@@ -71,7 +71,7 @@ RETURN Self
 
 
 METHOD NorthwindBulkQueryTool:init( oSession )
-   ::AbstractToolClass:init()        // abortOnError = .F.: SQL errors fed back to LLM
+   SUPER:init()        // abortOnError = .F.: SQL errors fed back to LLM
    ::oSession := oSession
 RETURN Self
 
